@@ -4,7 +4,7 @@ Due to bugs in the latest conky version available on the distro, I am stuck with
 
 The problems always comes down to conky variables that don't play well together, making me have to physically separate things in order to get it to work >.<
 
-### `top mem` variables mess up `memgraph` and `memperc`
+### Incompatibility between `top mem`, `memgraph`, `memperc` and `mem` variables
 The graph jitters at random intervals.  It looks bad.  It is as if it calculated memory to be 0 or negative for certain intervals.
 
 Impact

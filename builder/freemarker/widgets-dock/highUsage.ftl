@@ -1,6 +1,5 @@
 <#import "/lib/panel-round.ftl" as panel>
--- this conky will show the top 3 cpu or memory intensive processes whenever the corresponding resource usage
--- is too high, otherwise the conky will remain invisible
+-- elements of this conky will appear when the corresponding resource usage is high
 
 conky.config = {  
   update_interval = 2,    -- update interval in seconds
@@ -11,14 +10,16 @@ conky.config = {
   <#if system == "desktop"><#assign alignment = "middle_left"><#else><#assign alignment = "middle_right"></#if>
   alignment = '[=alignment]',  -- top|middle|bottom_left|right
   gap_x = 97,
-  <#if system == "desktop"><#assign yOffset = 569><#else><#assign yOffset = 227></#if>
+  <#if system == "desktop"><#assign yOffset = 537><#else><#assign yOffset = 227></#if>
   gap_y = [=yOffset],
 
   -- window settings
-  <#assign width = 6+(15+8)*6+6-1>
+  <#assign border = 7,
+           lborder = border - 1,
+           width = border * 2 + 80>
   minimum_width = [=width],      -- conky will add an extra pixel to this
   maximum_width = [=width],
-  minimum_height = 120,
+  minimum_height = 184,
   own_window = true,
   own_window_type = 'desktop',    -- values: desktop (background), panel (bar)
 
@@ -43,13 +44,7 @@ conky.config = {
   draw_outline = false,     -- black outline around text (not good if text is black)
   -- colors
   default_color = '[=colors.secondary.text]',  -- regular text
-  color1 = '[=colors.secondary.labels]',
-  
-  -- templates
-  -- top cpu process: ${template0 processNumber}
-  template0 = [[${voffset 3}${offset 6}${color}${top name \1}${top cpu \1}%]],
-  -- top mem process: ${template1 processNumber}
-  template1 = [[${voffset 3}${offset 6}${color}${top_mem name \1}${alignr 5}${top_mem mem_res \1}]]
+  color1 = '[=colors.secondary.labels]'
 };
 
 conky.text = [[
@@ -59,21 +54,28 @@ conky.text = [[
 ${if_match ${cpu cpu0} >= [=threshold.cpu - 3]}\
 <@panel.panel x=0 y=y height=height width=width color=image.secondaryColor/>
 <#assign y = height + 12>
-${voffset 1}\
-<#list 1..3 as x>
-${template0 [=x]}
-</#list>
+<#assign inputDir = "/tmp/conky",
+         us = inputDir + "/system.cpu.us",
+         sy = inputDir + "/system.cpu.sy">
+${voffset 4}${offset [=border]}${color1}us ${color}${cat [=us]}%${goto 55}${color1}sy${alignr [=lborder]}${color}${cat [=sy]}%
+<#assign id = inputDir + "/system.cpu.id",
+         wa = inputDir + "/system.cpu.wa">
+${voffset 3}${offset [=border]}${color1}id ${color}${cat [=id]}%${goto 55}${color1}wa${alignr [=lborder]}${color}${cat [=wa]}%
+${voffset 3}${offset [=border]}${color1}load ${color}${loadavg 1}
 ${else}\
 ${voffset 49}\
 ${endif}\
 # :::::::::::: memory
 # unable to use ${memperc} or ${mem} due to bug where the value flickers due to the use of top mem variables
-<#-- original code ${memperc} >= [=threshold.mem - 3] -->
-${if_match ${to_bytes ${cached}} <= 320000000}\
-<@panel.panel x=0 y=y height=height width=width color=image.secondaryColor/>
-${voffset 18}\
-<#list 1..3 as x>
-${template1 [=x]}
-</#list>
+${if_match ${memperc} >= [=threshold.mem - 3]}\
+<@panel.panel x=0 y=y height=118 width=width color=image.secondaryColor/>
+<#assign y += 118>
+${voffset 21}${offset [=border]}${color1}used${alignr [=lborder]}${color}${mem}
+${voffset 3}${offset [=border]}${color1}free${alignr [=lborder]}${color}${memfree}
+${voffset 3}${offset [=border]}${color1}buff${alignr [=lborder]}${color}${buffers}
+${voffset 3}${offset [=border]}${color1}cache${alignr [=lborder]}${color}${cached}
+${voffset 3}${offset [=border]}${color1}swap${alignr [=lborder]}${color}${swap}
+${voffset 3}${offset [=border]}${color1}si${alignr [=lborder]}${color}${cat /tmp/conky/system.swap.read}
+${voffset 3}${offset [=border]}${color1}so${alignr [=lborder]}${color}${cat /tmp/conky/system.swap.write}
 ${endif}\
 ]];
