@@ -4,7 +4,7 @@ panelWidth: 219       # panel image width in pixels
 networkDevices:
   - name: enp0s25
     type: ethernet
-    maxUp: 3000       # speed in KiB
+    maxUp: 5000       # speed in KiB
     maxDown: 73000
         
 hardDisks:            # hard disks are also treated as temperature devices, see 'temperatures'

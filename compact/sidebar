@@ -14,6 +14,7 @@ conky.config = {
 
   -- window settings
     minimum_width = 267,
+  maximum_width = 267,
   minimum_height = 1509,
   own_window = true,
   own_window_type = 'desktop',    -- values: desktop (background), panel (bar)
@@ -100,7 +101,7 @@ ${voffset 3}${goto 80}${color1}speed    ${color}${execi 180 ethtool enp0s25 2>/d
 # :: upload/download speeds
 ${image ~/conky/monochrome/images/compact/burgundy-internet.png -p 37,504}\
 ${image ~/conky/monochrome/images/compact/burgundy-graph-io.png -p 77,504}\
-${voffset 8}${offset 77}${color}${upspeedgraph enp0s25 35,74 665d1e bdb76b 3000}${offset 3}${downspeedgraph enp0s25 35,74 5c111f c01e20 73000}
+${voffset 8}${offset 77}${color}${upspeedgraph enp0s25 35,74 665d1e bdb76b 5000}${offset 3}${downspeedgraph enp0s25 35,74 5c111f c01e20 73000}
 ${voffset -2}${offset 38}${color1}up    ${color}${upspeed enp0s25}${alignr 38}${color}${downspeed enp0s25}  ${color1}down
 ${voffset 3}${offset 38}${color1}total ${color}${totalup enp0s25}${alignr 38}${color}${totaldown enp0s25} ${color1}total
 ${else}\
@@ -167,18 +168,18 @@ ${voffset 48}
 ${endif}\
 # --- disk processes i/o
 ${image ~/conky/monochrome/images/compact/burgundy-table-fields.png -p 35,1029}\
-${voffset 13}${color1}${offset 38}process${alignr 38}read    write${voffset 5}
-${voffset 3}${color}${offset 38}${top_io name 1}${alignr 92}${top_io io_read 1}
+${voffset 13}${color1}${offset 38}process${alignr 38}read   write${voffset 5}
+${voffset 3}${color}${offset 38}${top_io name 1}${alignr 86}${top_io io_read 1}
 ${voffset -13}${alignr 38}${top_io io_write 1}
-${voffset 3}${color}${offset 38}${top_io name 2}${alignr 92}${top_io io_read 2}
+${voffset 3}${color}${offset 38}${top_io name 2}${alignr 86}${top_io io_read 2}
 ${voffset -13}${alignr 38}${top_io io_write 2}
-${voffset 3}${color}${offset 38}${top_io name 3}${alignr 92}${top_io io_read 3}
+${voffset 3}${color}${offset 38}${top_io name 3}${alignr 86}${top_io io_read 3}
 ${voffset -13}${alignr 38}${top_io io_write 3}
-${voffset 3}${color}${offset 38}${top_io name 4}${alignr 92}${top_io io_read 4}
+${voffset 3}${color}${offset 38}${top_io name 4}${alignr 86}${top_io io_read 4}
 ${voffset -13}${alignr 38}${top_io io_write 4}
-${voffset 3}${color}${offset 38}${top_io name 5}${alignr 92}${top_io io_read 5}
+${voffset 3}${color}${offset 38}${top_io name 5}${alignr 86}${top_io io_read 5}
 ${voffset -13}${alignr 38}${top_io io_write 5}
-${voffset 3}${color}${offset 38}${top_io name 6}${alignr 92}${top_io io_read 6}
+${voffset 3}${color}${offset 38}${top_io name 6}${alignr 86}${top_io io_read 6}
 ${voffset -13}${alignr 38}${top_io io_write 6}
 # -------------- system
 ${image ~/conky/monochrome/images/compact/burgundy-system.png -p 37,1156}\

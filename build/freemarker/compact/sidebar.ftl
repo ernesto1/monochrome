@@ -16,6 +16,7 @@ conky.config = {
   <#assign width = 267,                           <#-- conky adds 1px, width is 268 -->
            height = isPortrait?then(1891,1509)>
   minimum_width = [=width],
+  maximum_width = [=width],
   minimum_height = [=height?c],
   own_window = true,
   own_window_type = 'desktop',    -- values: desktop (background), panel (bar)
@@ -158,9 +159,9 @@ ${endif}\
 # --- disk processes i/o
 ${image ~/conky/monochrome/images/compact/[=image.primaryColor]-table-fields.png -p [=lso+3],[=y?c]}\
 <#assign y += 18>
-${voffset 13}${color1}${offset [=lso+iborder]}process${alignr [=rso+iborder]}read    write${voffset 5}
+${voffset 13}${color1}${offset [=lso+iborder]}process${alignr [=rso+iborder]}read   write${voffset 5}
 <#list 1..processes as x>
-${voffset 3}${color}${offset [=lso+iborder]}${top_io name [=x]}${alignr [=rso+iborder+9*6]}${top_io io_read [=x]}
+${voffset 3}${color}${offset [=lso+iborder]}${top_io name [=x]}${alignr [=rso+iborder+8*6]}${top_io io_read [=x]}
 ${voffset -13}${alignr [=rso+iborder]}${top_io io_write [=x]}
 </#list>
 <#assign y += 13+processes*16>
