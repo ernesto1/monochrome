@@ -15,10 +15,8 @@ import org.slf4j.LoggerFactory;
 import org.yaml.snakeyaml.Yaml;
 
 import java.io.*;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.TreeSet;
+import java.nio.file.*;
+import java.util.*;
 
 public class ConkyTemplate {
     private static final Logger logger = LoggerFactory.getLogger(ConkyTemplate.class);
@@ -47,6 +45,69 @@ public class ConkyTemplate {
 
         String conky = namespace.getString("conky");
         validateArguments(conky);
+        // create the output directory if it does not exist
+        File outputDirectory = new File(MONOCHROME_ROOT_DIR, conky);
+        outputDirectory.mkdirs();
+
+        if (! outputDirectory.exists()) {
+            logger.error("unable to create the output directory '{}'", outputDirectory.getPath());
+            System.exit(1);
+        }
+
+        deleteConkyConfigs(outputDirectory);
+        generateConkyConfigurations(conky, outputDirectory, namespace);
+        deleteEmptyConfigs(outputDirectory);
+        linkSupportConkyConfigurations(conky, namespace.getBoolean("portrait"));
+    }
+
+    /**
+     * Creates symbolic links to application configuration conkys in the output directory if these
+     * have been configured in the conky suite's <code>applications.yaml</code> file
+     * @param conky name of the conky theme
+     * @param isPortrait boolean flag to denote if the conky suite is being generated in portrait mode or not
+     */
+    private static void linkSupportConkyConfigurations(String conky, Boolean isPortrait) {
+        File conkyTemplateDir = getConkyTemplateDir(conky);
+        File applicationsFile = new File(conkyTemplateDir, "applications.yaml");
+
+        // if the applications.yaml is not defined in this conky suite, there is nothing to do
+        if (! applicationsFile.exists()) {
+            return;
+        }
+
+        Map<String, Object> applications = null;
+
+        try {
+            applications = loadYamlConfig(applicationsFile);
+        } catch (IOException e) {
+            String msg = "i/o error while reading the applications yaml file '{}'.  "
+                    + "Will not create symlinks to application conkys";
+            logger.error(msg, applicationsFile.getName(), e);
+            System.exit(1);
+        }
+
+        Path applicationsDir = MONOCHROME_ROOT_DIR.toPath().resolve("applications");
+        Path outputDir = MONOCHROME_ROOT_DIR.toPath().resolve(conky);
+        String key = isPortrait ? "portrait" : "default";
+        List<String> apps = (List<String>) applications.getOrDefault(key, Collections.EMPTY_LIST);
+
+        for (String app : apps) {
+            Path appPath = applicationsDir.resolve(app);
+            if (Files.exists(appPath, LinkOption.NOFOLLOW_LINKS)) {
+                logger.info("creating symlink to the '{}' conky", app);
+                try {
+                    // symlink parameter order is switched in relation to the bash 'ln' command
+                    Files.createSymbolicLink(outputDir.resolve(app), appPath);
+                } catch (IOException e) {
+                    logger.error("unable to create symlink for '{}'", app, e);
+                }
+            } else {
+                logger.warn("application conky '{}' does not exist");
+            }
+        }
+    }
+
+    private static void generateConkyConfigurations(String conky, File outputDirectory, Namespace namespace) {
         logger.info("generating configuration files");
         String labelFormat = "%-12s: {}";
         String propertyFormat = String.format(labelFormat, "conky");
@@ -67,17 +128,6 @@ public class ConkyTemplate {
         propertyFormat = String.format(labelFormat, "dark panels");
         logger.info(propertyFormat, isDark);
 
-        // :::  create the output directory if it does not exist
-        File outputDirectory = new File(MONOCHROME_ROOT_DIR, conky);
-        outputDirectory.mkdirs();
-
-        if (! outputDirectory.exists()) {
-            logger.error("unable to create the output directory '{}'", outputDirectory.getPath());
-            System.exit(1);
-        }
-
-        deleteConkyConfigs(outputDirectory);
-
         // ::: create the freemarker data model
         Map<String, Object> dataModel = new HashMap<>();
         dataModel.put("conky", conky);
@@ -94,12 +144,12 @@ public class ConkyTemplate {
             logger.error("i/o error while reading the device properties yaml file '{}'", deviceConfig.getName(), e);
             System.exit(1);
         }
-        
+
         // load conky color palette
-        File conkyTemplateDir = new File(TEMPLATE_ROOT_DIR, conky);
+        File conkyTemplateDir = getConkyTemplateDir(conky);
         File colorConfig = new File(conkyTemplateDir, COLOR_PALETTE_FILENAME);
         Map<String, Object> colorPalettes = null;
-        
+
         try {
             colorPalettes = loadYamlConfig(colorConfig);
         } catch (IOException e) {
@@ -144,8 +194,10 @@ public class ConkyTemplate {
                 logger.error("unable to generate the conky config for the {} template", templateFile, e);
             }
         }
+    }
 
-        deleteEmptyConfigs(outputDirectory);
+    private static File getConkyTemplateDir(String conky) {
+        return new File(TEMPLATE_ROOT_DIR, conky);
     }
 
     /**
@@ -159,7 +211,7 @@ public class ConkyTemplate {
 
         for (File f : collections ) {
             String conky = f.getName();
-            File conkyTemplateDir = new File(TEMPLATE_ROOT_DIR, conky);
+            File conkyTemplateDir = getConkyTemplateDir(conky);
             File colorConfig = new File(conkyTemplateDir, COLOR_PALETTE_FILENAME);
             
             try {
@@ -218,7 +270,7 @@ public class ConkyTemplate {
     private static void deleteConkyConfigs(File directory) {
         // configuration file names are expected to not have any dots '.' in them.  File names with dots are reserved
         // for settings files such as layout.desktop.cfg or settings.cfg
-        for(File f : directory.listFiles((d, f) -> ! (f.contains(".") || f.startsWith("app")))) {
+        for(File f : directory.listFiles((d, f) -> ! (f.contains(".")))) {
             f.delete();
         }
     }
