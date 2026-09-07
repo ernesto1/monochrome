@@ -1,5 +1,9 @@
 <#import "/lib/panel-round.ftl" as panel>
 --[[
+this conky requires:
+ - the 'remote control' feature enabled in the transmission bittorrent client: edit > preferences > remote
+ - the transmission.bash script running in the background
+
 transmission script settings required for this conky to read data:
 numTorrentCharacters=28
 offsetTorrent=12
@@ -51,9 +55,6 @@ conky.config = {
 };
 
 conky.text = [[
-# this conky requires:
-# - the 'remote control' feature enabled in the transmission bittorrent client: edit > preferences > remote
-# - the transmission.bash script running in the background
 # :::::::::::: torrents overview
 <#assign border = 6,
          inputDir = "/tmp/conky",
@@ -63,20 +64,23 @@ conky.text = [[
 ${if_existing [=activeTorrentsFile]}\
 ${if_match ${lines [=activeTorrentsFile]} > 0}\
 ${lua read_file [=activeTorrentsFile]}${lua calculate_voffset [=activeTorrentsFile] [=max]}\
-${lua increment_offsets 0 -2}\<#-- hack to counter calculate_voffset() formula -->
-# ------- light panel top edge    -------
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-light.png 0 0}\
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-light-edge-top-left.png 0 0}\
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-dark.png 180 0}\
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-light.png 221 0}\
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-light-edge-top-right.png 292 0}\
+<#-- hack to counter calculate_voffset() formula -->
+${lua increment_offsets 0 -2}\
+<#assign shade = isDark?then("dark", "light"),
+         oppositeShade = isDark?then("light", "dark")>
+# ------- [=shade] panel top edge    -------
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-[=shade].png 0 0}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-[=shade]-edge-top-left.png 0 0}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-[=oppositeShade].png 180 0}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-[=shade].png 221 0}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-[=shade]-edge-top-right.png 292 0}\
 ${lua_parse draw_image ~/conky/monochrome/images/common/blank-panel.png 299 0}\
 ${lua increment_offsets 0 1}\<#-- hack to match internal border with bar conky -->
 ${color}${lua_parse add_y_offset voffset 2}${lua_parse head [=activeTorrentsFile] [=max] [=border]}${lua increase_y_offset [=activeTorrentsFile]}
 ${lua increment_offsets 0 1}\<#-- hack to match internal border with bar conky -->
-<@panel.panelsBottom x=0 y=0 widths=[width] gap=colGap isFixed=false/>
+<@panel.panelsBottom x=0 y=0 widths=[width] gap=colGap isFixed=false isDark=isDark/>
 ${else}\
-<@panel.panel x=50 y=conkyHeight-23 height=23 width=197/>
+<@panel.panel x=0 y=conkyHeight-23 height=23 width=width isDark=isDark/>
 ${voffset [=5+(max-1)*16]}${alignc}${color1}transmission ${color}no active torrents
 ${endif}\
 ${else}\

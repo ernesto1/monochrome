@@ -205,7 +205,7 @@ ${voffset 3}${offset [=lso+iborder]}${color}[=fan.name]${alignr [=rso+iborder]}$
 # -------------- now playing
 <#assign y += 13>
 ${if_existing /tmp/conky/musicplayer.status off}\
-${image ~/conky/monochrome/images/compact/[=image.primaryColor]-album-cover.png -p [=((width-60)/2)?round],[=(y+70)?c]}\
+${image ~/conky/monochrome/images/common/[=image.primaryColor]-album-cover-dark.png -p [=((width-60)/2)?round],[=(y+70)?c]}\
 ${voffset [=70+60+35]}${alignc}${color1}now playing
 ${voffset 3}${alignc}${color}no music player running
 ${else}\
@@ -213,7 +213,7 @@ ${image ~/conky/monochrome/images/compact/[=image.primaryColor]-disk.png -p [=ls
 <#assign y += 36>
 ${voffset 15}${goto [=lso+iborder+7*6]}${color1}${cat /tmp/conky/musicplayer.name}
 ${voffset 3}${goto [=lso+iborder+7*6]}${color}${cat /tmp/conky/musicplayer.playbackStatus}
-${image ~/conky/monochrome/images/compact/[=image.primaryColor]-album-cover.png -p [=((width-60)/2)?round],[=(y+((204-60)/2)?round)?c]}\
+${image ~/conky/monochrome/images/common/[=image.primaryColor]-album-cover-dark.png -p [=((width-60)/2)?round],[=(y+((204-60)/2)?round)?c]}\
 <#assign y += 6,
          albumArtFile = "/tmp/conky/musicplayer.track.art">
 ${if_existing [=albumArtFile]}\

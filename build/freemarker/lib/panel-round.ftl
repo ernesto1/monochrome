@@ -68,8 +68,9 @@
   isEdge        if 'true' a transparent image will be placed right below the left rounded corner
                 default is 'true'
 -->
-<#macro panelBottomCorners x y width isFixed=true color=image.primaryColor theme="light" isEdge=true>
-<#local y -= 7><#-- edge images are 7x7px -->
+<#macro panelBottomCorners x y width isFixed=true color=image.primaryColor isDark=false isEdge=true>
+<#local y -= 7, <#-- edge images are 7x7px -->
+        theme = cmn.getTheme(isDark)>
 <@cmn.drawImage filePath="~/conky/monochrome/images/common/[=color]-panel-[=theme]-edge-bottom-left.png" x=x y=y isFixed=isFixed/>
 <@cmn.drawImage filePath="~/conky/monochrome/images/common/[=color]-panel-[=theme]-edge-bottom-right.png" x=x+width-7 y=y isFixed=isFixed/>
 <#if isEdge>
@@ -99,7 +100,7 @@
 <@panelTopCorners x=x y=y width=width theme=theme isFixed=isFixed color=color/>
 <#if height gt 0>
 <#local y += height>
-<@panelBottomCorners x=x y=y width=width theme=theme isFixed=isFixed color=color/>
+<@panelBottomCorners x=x y=y width=width isDark=isDark isFixed=isFixed color=color/>
 # ------- [=theme] panel bottom edge -------
 </#if>
 </#macro>
@@ -187,13 +188,13 @@
   y           y coordinate where the panel ends
   widths      list of column widths in pixels
 -->
-<#macro panelsBottom x y widths gap=3 isFixed=true theme="light" highlight=[]>
+<#macro panelsBottom x y widths gap=3 isFixed=true isDark=false highlight=[]>
 <#local xCoordinate = x, totalWidth = 0>
 <#list widths as width>
   <#if highlight?seq_contains(width?counter)>
     <#local color=image.secondaryColor>
   </#if>
-  <@panelBottomCorners x=xCoordinate y=y width=width isFixed=isFixed isEdge=false color=color/>
+  <@panelBottomCorners x=xCoordinate y=y width=width isFixed=isFixed isEdge=false color=color isDark=isDark/>
   <#local xCoordinate = xCoordinate + width + gap, color=image.primaryColor, totalWidth += totalWidth + width>
 </#list>
 <@cmn.drawContinuosPanel x=x y=y width=totalWidth color="blank" isFixed=isFixed/>

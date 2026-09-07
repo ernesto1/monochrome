@@ -31,7 +31,7 @@ conky.config = {
            labelWidth = albumSection+6*6+6,       <#-- width of the dark portion of the vertical table -->
            nowPlayingWidth = labelWidth+6+23*6+6
            <#-- transmission overview section -->
-           transmissionHeaderWidth = 6+8*6+6,
+           transmissionHeaderWidth = 73+6+8*6+6,
            transmissionPanelWidth = transmissionHeaderWidth+6+9*6+6,
            <#-- transmission active torrents section -->
            transmissionTorrentsWidth = 50*6,
@@ -96,11 +96,12 @@ ${voffset 3}\
 # :::::: no player available
 ${if_existing /tmp/conky/musicplayer.status}\
 ${if_existing /tmp/conky/musicplayer.status off}\
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-light.png 0 0 [=noAppWidth]x[=height]}\
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-light-edge-top-left.png 0 0}\
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-light-edge-bottom-left.png 0 [=height-7]}\
+<#assign shade = isDark?then("dark", "light")>
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-[=shade].png 0 0 [=noAppWidth]x[=height]}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-[=shade]-edge-top-left.png 0 0}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-[=shade]-edge-bottom-left.png 0 [=height-7]}\
 <#assign iconHeight = 45>
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-album-cover.png [=((height-iconHeight)/2)?round] [=((height-iconHeight)/2)?round] [=iconHeight]x[=iconHeight]}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-album-cover-[=shade].png [=((height-iconHeight)/2)?round] [=((height-iconHeight)/2)?round] [=iconHeight]x[=iconHeight]}\
 ${voffset [=3+16]}${lua_parse add_x_offset offset [=height]}${color1}now playing
 ${voffset 3}${lua_parse add_x_offset offset [=height]}${color}no player running
 ${lua increment_offsets [=noAppWidth] 0}\
@@ -111,7 +112,7 @@ ${else}\
 ${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-dark-edge-top-left.png 0 0}\
 ${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-dark-edge-bottom-left.png 0 [=height-7]}\
 <#assign iconHeight = 50>
-${lua_parse draw_image  ~/conky/monochrome/images/compact/[=image.primaryColor]-album-cover.png [=2+((albumWidth-iconHeight)/2)?round] [=((height-iconHeight)/2)?round] [=iconHeight]x[=iconHeight]}\
+${lua_parse draw_image  ~/conky/monochrome/images/common/[=image.primaryColor]-album-cover-dark.png [=2+((albumWidth-iconHeight)/2)?round] [=((height-iconHeight)/2)?round] [=iconHeight]x[=iconHeight]}\
 ${if_existing /tmp/conky/musicplayer.track.art}\
 ${lua_parse draw_image  /tmp/conky/musicplayer.track.art 2 1 [=albumWidth]x[=albumWidth]}\
 ${endif}\
@@ -124,11 +125,11 @@ ${lua increment_offsets [=nowPlayingWidth] 0}\
 ${endif}\
 ${else}\
 # :::::: error state
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-light.png 0 0 [=noAppWidth]x[=height]}\
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-light-edge-top-left.png 0 0}\
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-light-edge-bottom-left.png 0 [=height-7]}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-[=shade].png 0 0 [=noAppWidth]x[=height]}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-[=shade]-edge-top-left.png 0 0}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-[=shade]-edge-bottom-left.png 0 [=height-7]}\
 <#assign iconHeight = 45>
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-album-cover.png [=((height-iconHeight)/2)?round] [=((height-iconHeight)/2)?round] [=iconHeight]x[=iconHeight]}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-album-cover-[=shade].png [=((height-iconHeight)/2)?round] [=((height-iconHeight)/2)?round] [=iconHeight]x[=iconHeight]}\
 ${voffset 3}${lua_parse add_x_offset offset [=height]}${color1}now playing
 ${voffset 3}${lua_parse add_x_offset offset [=height]}${color}input files missing
 ${voffset 3}${lua_parse add_x_offset offset [=height]}${color}is the java dbus
@@ -140,21 +141,22 @@ ${endif}\
 # :::::::::::::::: transmission torrent overview ::::::::::::::::
 #
 ${if_match ${lines [=torrentsFile]} == 0}\
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-light.png 0 0 [=noAppWidth]x[=height]}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-[=shade].png 0 0 [=noAppWidth]x[=height]}\
 <#assign iconHeight = 45>
-${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-transmission.png [=((height-iconHeight)/2)?round] [=((height-iconHeight)/2)?round] [=iconHeight]x[=iconHeight]}\
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-transmission-[=shade].png [=((height-iconHeight)/2)?round] [=((height-iconHeight)/2)?round] [=iconHeight]x[=iconHeight]}\
 ${voffset [=3+16]}${lua_parse add_x_offset offset [=height]}${color1}transmission
 ${voffset 3}${lua_parse add_x_offset offset [=height]}${color}no active torrents
 ${lua increment_offsets [=noAppWidth] 0}\
 ${else}\
 <@panel.verticalTable x=0 y=0 header=transmissionHeaderWidth width=transmissionPanelWidth height=height isFixed=false/>
+${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-transmission-dark.png [=((height-iconHeight)/2)?round] [=((height-iconHeight)/2)?round] [=iconHeight]x[=iconHeight]}\
 <#assign peersFile = inputDir + "transmission.peers.raw",
          uploadFile = inputDir + "transmission.speed.up"
          downloadFile = inputDir + "transmission.speed.down">
-${voffset 3}${lua_parse add_x_offset offset 6}${color1}torrents${lua_parse alignr 0}${color}${lines [=torrentsFile]} 
-${voffset 3}${lua_parse add_x_offset offset 6}${color1}swarm${lua_parse alignr 0}${color}${lines [=peersFile]} 
-${voffset 3}${lua_parse add_x_offset offset 6}${color1}up${lua_parse alignr 6}${color}${cat [=uploadFile]}
-${voffset 3}${lua_parse add_x_offset offset 6}${color1}down${lua_parse alignr 6}${color}${cat [=downloadFile]}
+${voffset 3}${lua_parse add_x_offset offset [=height+6]}${color1}torrents${lua_parse alignr 0}${color}${lines [=torrentsFile]}
+${voffset 3}${lua_parse add_x_offset offset [=height+6]}${color1}swarm${lua_parse alignr 0}${color}${lines [=peersFile]}
+${voffset 3}${lua_parse add_x_offset offset [=height+6]}${color1}up${lua_parse alignr 6}${color}${cat [=uploadFile]}
+${voffset 3}${lua_parse add_x_offset offset [=height+6]}${color1}down${lua_parse alignr 6}${color}${cat [=downloadFile]}
 ${voffset [=-1*(16*4)]}\
 ${lua increment_offsets [=transmissionPanelWidth] 0}\
 #
