@@ -1,3 +1,15 @@
+baltimore:
+  image:
+    primaryColor: blue
+    secondaryColor: ochre
+  colors:
+    text: white
+    labels: bbd3ff
+    highlight: d43207
+    secondary:
+      labels: d6ff67
+      text: a7aa71
+
 grape:
   image:
     primaryColor: grape    

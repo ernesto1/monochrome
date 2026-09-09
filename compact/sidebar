@@ -51,6 +51,7 @@ conky.config = {
   color1 = 'white',         -- text labels
   color2 = 'c01e20',        -- resource usage too high
   color3 = '94131f',        -- bar
+  color4 = 'white',
   
   -- hwmon entry: ${template9 index/device type index threshold}
   template1 = [[${if_match ${hwmon \1 \2 \3} > \4}${color2}${endif}${hwmon \1 \2 \3}]]
@@ -132,8 +133,8 @@ ${voffset 2}${offset 38}${color}veronica${alignr 40}${voffset 1}${color3}${if_ma
 ${voffset 2}${alignr 38}${color}${fs_used /media/veronica} / ${fs_size /media/veronica}
 ${else}\
 ${image ~/conky/monochrome/images/compact/burgundy-no-disk.png -p 35,714}\
-${voffset 13}${offset 40}${color1}sdb device
-${voffset 3}${offset 40}${color1}${font4}is not connected
+${voffset 13}${offset 40}${color4}sdb device
+${voffset 3}${offset 40}${color4}${font4}is not connected
 ${voffset 48}
 ${endif}\
 # :::: sdc
@@ -147,8 +148,8 @@ ${voffset 2}${offset 38}${color}betty${alignr 40}${voffset 1}${color3}${if_match
 ${voffset 2}${alignr 38}${color}${fs_used /media/betty} / ${fs_size /media/betty}
 ${else}\
 ${image ~/conky/monochrome/images/compact/burgundy-no-disk.png -p 35,817}\
-${voffset 13}${offset 40}${color1}sdc device
-${voffset 3}${offset 40}${color1}${font4}is not connected
+${voffset 13}${offset 40}${color4}sdc device
+${voffset 3}${offset 40}${color4}${font4}is not connected
 ${voffset 48}
 ${endif}\
 # :::: sdd
@@ -162,8 +163,8 @@ ${voffset 2}${offset 38}${color}maxtor${alignr 40}${voffset 1}${color3}${if_matc
 ${voffset 2}${alignr 38}${color}${fs_used /run/media/ernesto/MAXTOR} / ${fs_size /run/media/ernesto/MAXTOR}
 ${else}\
 ${image ~/conky/monochrome/images/compact/burgundy-no-disk.png -p 35,920}\
-${voffset 13}${offset 40}${color1}sdd device
-${voffset 3}${offset 40}${color1}${font4}is not connected
+${voffset 13}${offset 40}${color4}sdd device
+${voffset 3}${offset 40}${color4}${font4}is not connected
 ${voffset 48}
 ${endif}\
 # --- disk processes i/o

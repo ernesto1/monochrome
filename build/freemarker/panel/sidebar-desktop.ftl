@@ -172,7 +172,7 @@ ${voffset 15}${goto [=iborder+7*6]}${color1}uptime     ${color}${uptime}
 ${voffset 3}${goto [=iborder+7*6]}${color1}compositor ${color}${execi 3600 echo $XDG_SESSION_TYPE}
 ${voffset 9}${offset [=iborder]}${color1}kernel ${color}${kernel}
 <#assign packagesFile = "/tmp/conky/dnf.packages.formatted">
-${voffset 3}${offset [=iborder]}${color1}dnf    ${color}${if_existing [=packagesFile]}${lines [=packagesFile]}${else}0${endif} package updates
+${voffset 3}${offset [=iborder]}${color1}dnf    ${color}${if_existing [=packagesFile]}${lines [=packagesFile]}${else}no${endif} package updates
 # due to a conky/lua bug the temperature items had to be moved to their own conky
 <#assign y += 23+16>
 # ::: device temperature
@@ -205,7 +205,7 @@ ${voffset 3}${offset [=iborder]}${color}[=fan.name]${alignr [=iborder-1]}${templ
 # -------------- now playing
 <#assign y += 13>
 ${if_existing /tmp/conky/musicplayer.status off}\
-${image ~/conky/monochrome/images/compact/[=image.primaryColor]-album-cover.png -p [=((width-60)/2)?round],[=(y+85)?c]}\
+${image ~/conky/monochrome/images/common/[=image.primaryColor]-album-cover-dark.png -p [=((width-60)/2)?round],[=(y+85)?c]}\
 ${voffset [=85+60+35]}${alignc}${color1}now playing
 ${voffset 3}${alignc}${color}no music player running${voffset 6}
 ${else}\
@@ -214,7 +214,7 @@ ${voffset 15}${goto [=iborder+7*6]}${color1}${cat /tmp/conky/musicplayer.name}
 ${voffset 3}${goto [=iborder+7*6]}${color}${cat /tmp/conky/musicplayer.playbackStatus}
 <#assign y += 36+6,
          albumArtFile = "/tmp/conky/musicplayer.track.art">
-${image ~/conky/monochrome/images/compact/[=image.primaryColor]-album-cover.png -p [=((width-60)/2)?round],[=(y+63)?c]}\
+${image ~/conky/monochrome/images/common/[=image.primaryColor]-album-cover-dark.png -p [=((width-60)/2)?round],[=(y+63)?c]}\
 ${if_existing [=albumArtFile]}\
 ${image [=albumArtFile] -p [=iborder],[=y?c] -s [=width-iborder*2]x[=width-iborder*2] -n}\
 ${endif}\

@@ -2,10 +2,13 @@ baltimore:
   image:
     primaryColor: blue
   colors:
-    labels: cfebf6
     text: white
-    warning: yellow
-    panelColor: 2f3757
+    labels: bbd3ff
+    warning: d43207
+    writeGraph: 33597c 73a2b0
+    readGraph: a2b238 7da028
+    bar: 73a2b0
+    panelColor: 0a1324
 
 grape:
   image:

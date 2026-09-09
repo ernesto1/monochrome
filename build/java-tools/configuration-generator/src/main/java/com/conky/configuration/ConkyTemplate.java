@@ -108,12 +108,10 @@ public class ConkyTemplate {
     }
 
     private static void generateConkyConfigurations(String conky, File outputDirectory, Namespace namespace) {
-        logger.info("generating configuration files");
+        logger.info("generating '{}' conky configuration files", conky);
         String labelFormat = "%-12s: {}";
-        String propertyFormat = String.format(labelFormat, "conky");
-        logger.info(propertyFormat, conky);
         String color = namespace.getString("color");
-        propertyFormat = String.format(labelFormat, "color scheme");
+        String propertyFormat = String.format(labelFormat, "color scheme");
         logger.info(propertyFormat, color);
         String device = namespace.get("device").toString().toLowerCase();
         propertyFormat = String.format(labelFormat, "device");

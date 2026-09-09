@@ -53,6 +53,7 @@ conky.config = {
   color1 = '[=colors.labels]',         -- text labels
   color2 = '[=colors.warning]',        -- resource usage too high
   color3 = '[=colors.bar]',        -- bar
+  color4 = 'white',
   
   -- hwmon entry: ${template9 index/device type index threshold}
   template1 = [[${if_match ${hwmon \1 \2 \3} > \4}${color2}${endif}${hwmon \1 \2 \3}]]
@@ -150,8 +151,8 @@ ${voffset 2}${alignr [=rso+iborder]}${color}${fs_used [=partition.path]} / ${fs_
 <#if disk.partitions?size == 1>
 ${else}\
 ${image ~/conky/monochrome/images/compact/[=image.primaryColor]-no-disk.png -p [=lso+3],[=ySection - 6]}\
-${voffset 13}${offset [=lso+iborder+2]}${color1}[=disk.device] device
-${voffset 3}${offset [=lso+iborder+2]}${color1}${font4}is not connected
+${voffset 13}${offset [=lso+iborder+2]}${color4}[=disk.device] device
+${voffset 3}${offset [=lso+iborder+2]}${color4}${font4}is not connected
 ${voffset 48}
 ${endif}\
 </#if>
