@@ -248,7 +248,7 @@ if ${isMusicPlayerListenerEnabled}; then
   musicJar=(${monochromeHome}/java/music-player-*.jar)
   
   if [[ -f "${musicJar[0]}" ]]; then
-    java -jar ${musicJar[0]} &   # if multiple jars are available, one will be picked at random
+    java -Xms30m -Xmx70m -jar ${musicJar[0]} &   # if multiple jars are available, one will be picked at random
   else
     msg="the music player jar has not been compiled and deployed to the ${monochromeHome}/java directory.  "
     msg+="The 'now playing' conky will not work properly."
