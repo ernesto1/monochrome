@@ -153,8 +153,8 @@ ${lua_parse draw_image ~/conky/monochrome/images/common/[=image.primaryColor]-tr
 <#assign peersFile = inputDir + "transmission.peers.raw",
          uploadFile = inputDir + "transmission.speed.up"
          downloadFile = inputDir + "transmission.speed.down">
-${voffset 3}${lua_parse add_x_offset offset [=height+6]}${color1}torrents${lua_parse alignr 0}${color}${lines [=torrentsFile]}
-${voffset 3}${lua_parse add_x_offset offset [=height+6]}${color1}swarm${lua_parse alignr 0}${color}${lines [=peersFile]}
+${voffset 3}${lua_parse add_x_offset offset [=height+6]}${color1}torrents${lua_parse alignr 6}${color}${lines [=torrentsFile]}
+${voffset 3}${lua_parse add_x_offset offset [=height+6]}${color1}swarm${lua_parse alignr 6}${color}${lines [=peersFile]}
 ${voffset 3}${lua_parse add_x_offset offset [=height+6]}${color1}up${lua_parse alignr 6}${color}${cat [=uploadFile]}
 ${voffset 3}${lua_parse add_x_offset offset [=height+6]}${color1}down${lua_parse alignr 6}${color}${cat [=downloadFile]}
 ${voffset [=-1*(16*4)]}\
