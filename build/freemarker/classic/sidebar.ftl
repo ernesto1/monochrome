@@ -5,7 +5,7 @@ conky.config = {
 
   -- window alignment
   alignment = 'middle_left',     -- top|middle|bottom_left|middle|right
-  gap_x = 3,                -- same as passing -x at command line
+  gap_x = 8,                -- same as passing -x at command line
   gap_y = -16,
 
   -- window settings

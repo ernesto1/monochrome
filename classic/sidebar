@@ -5,7 +5,7 @@ conky.config = {
 
   -- window alignment
   alignment = 'middle_left',     -- top|middle|bottom_left|middle|right
-  gap_x = 3,                -- same as passing -x at command line
+  gap_x = 8,                -- same as passing -x at command line
   gap_y = -16,
 
   -- window settings
@@ -105,7 +105,7 @@ ${voffset 3}${offset 6}${color1}${if_match "${acpiacadapter}"=="on-line"}power${
 ${voffset 3}${offset 6}${color1}updates${alignr 5}${color}${if_existing /tmp/conky/dnf.packages.formatted}${lines /tmp/conky/dnf.packages.formatted}${else}none${endif}
 # ::::::::::::::::: temperature
 ${voffset 6}${offset 6}${color3}temperature
-${voffset 3}${offset 6}${color1}core 1${alignr}${color}${template1 hwmon\ coretemp\ temp\ 2 85}${hwmon coretemp temp 2}°
-${voffset 3}${offset 6}${color1}core 2${alignr}${color}${template1 hwmon\ coretemp\ temp\ 3 85}${hwmon coretemp temp 3}°
+${voffset 3}${offset 6}${color1}core 1${alignr}${color}${template1 hwmon\ coretemp\ temp\ 2 94}${hwmon coretemp temp 2}°
+${voffset 3}${offset 6}${color1}core 2${alignr}${color}${template1 hwmon\ coretemp\ temp\ 3 94}${hwmon coretemp temp 3}°
 ${voffset -9}\
 ]];
