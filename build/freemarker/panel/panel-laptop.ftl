@@ -1,14 +1,10 @@
 <#import "/lib/panel-square.ftl" as panel>
 <#if device == "laptop">
 <@outputFileDirective filename="panel">
-<#-- use the --nonverbose flag to toggle the landscape vs portrait mode bar  -->
-<#if isVerbose>
-<#assign y = 0,
-         width = 1366>
+<#if isPortrait>
+<#assign width = 768>
 <#else>
-<#-- conky for portrait display -->
-<#assign y = 0,
-         width = 768>
+<#assign width = 1366>
 </#if>
 conky.config = {  
   update_interval = 1.5,    -- update interval in seconds
@@ -18,7 +14,7 @@ conky.config = {
   -- window alignment
   alignment = 'bottom_middle',  -- top|middle|bottom_left|right
   gap_x = 0,
-  gap_y = [=y],
+  gap_y = 0,
 
   -- window settings
   minimum_width = [=width?c],   -- conky will add an extra pixel to this
@@ -62,7 +58,12 @@ conky.config = {
 
 conky.text = [[
 <#-- char width is 6px, use single space for borders -->
-<#assign charWidth = 6, x = 26+charWidth>
+<#assign charWidth = 6>
+<#if !isPortrait>
+<#assign x = charWidth + 26>
+<#else>
+<#assign x = charWidth * 3>
+</#if>
 # :::::: cpu
 ${voffset 5}${goto [=x?c]}${color1}load ${color}${loadavg}\
 <#-- x notation = num char label * c + single space (c) + num char value * c + single space (c) -->
@@ -78,7 +79,7 @@ ${goto [=x?c]}${color1}mem ${color}${template1 memperc [=threshold.mem]}${memper
 ${goto [=x?c]}${color1}swap ${color}${template1 swapperc [=threshold.swap]}${swapperc}%\
 <#assign x += 4 * charWidth + charWidth + 3 * charWidth + charWidth>
 <#assign x += charWidth><#-- section break -->
-<#if isVerbose>
+<#if !isPortrait>
 # :::::: filesystems
 <#list hardDisks as hardDisk>
 <#list hardDisk.partitions as partition>
@@ -104,7 +105,7 @@ ${goto [=x?c]}${color1}up ${color}${upspeed [=netDevice.name]}\
 ${goto [=x?c]}${color1}down ${color}${downspeed [=netDevice.name]}\
 <#assign x += 4 * charWidth + charWidth + 7 * charWidth + charWidth>
 <#assign x += charWidth><#-- section break -->
-<#if isVerbose>
+<#if !isPortrait>
 ${goto [=x?c]}${color1}wifi ${color}${scroll wait 20 2 1 ${wireless_essid [=netDevice.name]}}\
 <#assign x += 4 * charWidth + charWidth + 20 * charWidth + charWidth>
 ${goto [=x?c]}${color1}strength ${color}${template2 wireless_link_qual_perc\ [=netDevice.name] [=threshold.wifi]}${wireless_link_qual_perc [=netDevice.name]}%\
@@ -117,7 +118,7 @@ ${endif}\
 # :::::: miscellaneous
 ${goto [=x?c]}${color1}${if_match "${acpiacadapter}"=="on-line"}power ${else}battery ${endif}${color}${template2 battery_percent\ BAT0 [=threshold.bat]}${battery_percent BAT0}%\
 <#assign x += 7 * charWidth + charWidth + 4 * charWidth + charWidth>
-<#if isVerbose>
+<#if !isPortrait>
 ${goto [=x?c]}${color1}uptime ${color}${uptime}\
 <#assign x += 7 * charWidth + charWidth + 10 * charWidth + charWidth,
          packagesFile = "/tmp/conky/dnf.packages.formatted">
