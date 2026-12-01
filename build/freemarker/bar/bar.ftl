@@ -1,30 +1,26 @@
-<#-- use the --nonverbose flag to toggle the landscape vs portrait mode bar  -->
-<#if isVerbose>
+<#-- --portrait flag toggles between landscape and portrait bar -->
 <#import "/lib/panel-round.ftl" as panel>
-<#assign y = 6,
-         width = 1302>
+<#if !isPortrait>
+<#assign width = 1302>
 <#else>
-<#-- conky for portrait display -->
-<#import "/lib/panel-square.ftl" as panel>
-<#assign y = 0,
-         width = 768>
+<#assign width = 756>
 </#if>
 conky.config = {  
-  update_interval = 1.5,    -- update interval in seconds
+  update_interval = 1.5,  -- update interval in seconds
   xinerama_head = 0,      -- for multi monitor setups, select monitor to run on: 0,1,2
   double_buffer = true,   -- use double buffering (reduces flicker, may not work for everyone)
 
   -- window alignment
   alignment = 'bottom_middle',  -- top|middle|bottom_left|right
   gap_x = 0,
-  gap_y = [=y],
+  gap_y = 6,
 
   -- window settings
-  minimum_width = [=width?c],      -- conky will add an extra pixel to this
+  minimum_width = [=width?c],   -- conky will add an extra pixel to this
   maximum_width = [=width?c],
   minimum_height = 23,
   own_window = true,
-  own_window_type = 'desktop',    -- values: desktop (background), panel (bar)
+  own_window_type = 'desktop',  -- values: desktop (background), panel (bar)
 
   -- window borders
   draw_borders = false,     -- draw borders around the conky window
@@ -78,7 +74,7 @@ ${goto [=x?c]}${color1}mem ${color}${template1 memperc [=threshold.mem]}${memper
 ${goto [=x?c]}${color1}swap ${color}${template1 swapperc [=threshold.swap]}${swapperc}%\
 <#assign x += 4 * charWidth + charWidth + 3 * charWidth + charWidth>
 <#assign x += charWidth><#-- section break -->
-<#if isVerbose>
+<#if !isPortrait>
 # :::::: filesystems
 <#list hardDisks as hardDisk>
 <#list hardDisk.partitions as partition>
@@ -104,7 +100,7 @@ ${goto [=x?c]}${color1}up ${color}${upspeed [=netDevice.name]}\
 ${goto [=x?c]}${color1}down ${color}${downspeed [=netDevice.name]}\
 <#assign x += 4 * charWidth + charWidth + 7 * charWidth + charWidth>
 <#assign x += charWidth><#-- section break -->
-<#if isVerbose>
+<#if !isPortrait>
 ${goto [=x?c]}${color1}wifi ${color}${scroll wait 20 2 1 ${wireless_essid [=netDevice.name]}}\
 <#assign x += 4 * charWidth + charWidth + 20 * charWidth + charWidth>
 ${goto [=x?c]}${color1}strength ${color}${template2 wireless_link_qual_perc\ [=netDevice.name] [=threshold.wifi]}${wireless_link_qual_perc [=netDevice.name]}%\
@@ -117,7 +113,7 @@ ${endif}\
 # :::::: miscellaneous
 ${goto [=x?c]}${color1}${if_match "${acpiacadapter}"=="on-line"}power ${else}battery ${endif}${color}${template2 battery_percent\ BAT0 [=threshold.bat]}${battery_percent BAT0}%\
 <#assign x += 6 * charWidth + charWidth + 4 * charWidth + charWidth>
-<#if isVerbose>
+<#if !isPortrait>
 ${goto [=x?c]}${color1}uptime ${color}${uptime}\
 <#assign x += 7 * charWidth + charWidth + 10 * charWidth + charWidth,
          packagesFile = "/tmp/conky/dnf.packages.formatted">
