@@ -1,0 +1,46 @@
+baltimore:
+  image:
+    primaryColor: blue
+  colors:
+    text: white
+    labels: bbd3ff
+    warning: d43207
+    writeGraph: 33597c 73a2b0
+    readGraph: a2b238 7da028
+    bar: 73a2b0
+    panelColor: 0a1324
+
+grape:
+  image:
+    primaryColor: grape
+  colors:
+    text: edcaef
+    labels: white
+    warning: red
+    # desktop properties
+    writeGraph: 3f2264 78428e
+    readGraph: 540d45 ef3ebb
+    bar: 78428e
+    panelColor: 200d21
+
+nelson:
+  image:
+    primaryColor: burgundy
+  colors:
+    text: d9ad8a
+    labels: white
+    warning: c01e20
+    # desktop properties
+    writeGraph: 5c111f c01e20
+    readGraph: 665d1e bdb76b
+    bar: 94131f
+    panelColor: 37010f
+
+ticonderoga:
+  image:
+    primaryColor: blue
+  colors:
+    labels: cfebf6
+    text: f3e1de
+    warning: f3af5a
+    panelColor: 2f3757

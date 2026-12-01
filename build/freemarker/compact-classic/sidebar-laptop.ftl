@@ -65,6 +65,7 @@ ${image ~/conky/monochrome/images/common/[=image.primaryColor]-panel-light.png -
          id = inputDir + "system.cpu.id",
          wa = inputDir + "system.cpu.wa",
          column = 2*6+6+3*6+6*2>
+# :::::: cpu
 ${voffset 3}${offset [=iborder]}${color1}cpu ${hr}
 ${voffset 3}\
 ${voffset 3}${offset [=iborder]}${color1}us ${color}${cat [=us]}%${goto [=1+iborder+column+6]}${color1}sy ${color}${cat [=sy]}%${goto [=1+iborder+column*2+6]}${color1}id ${color}${cat [=id]}%${goto [=1+iborder+column*3+6*2]}${color1}wa${alignr [=iborder-1]}${color}${template1 cat\ [=wa] 40}${cat [=wa]}%
@@ -74,32 +75,15 @@ ${voffset -13}${alignr [=(9*6)-1]}${freq [=x]}MHz
 ${voffset -13}${alignr}${template1 hwmon\ coretemp\ temp\ [=x+1] [=threshold.tempCPUCore]}${hwmon coretemp temp [=x+1]}°
 </#list>
 ${voffset 3}${offset [=iborder]}${color1}processes ${color}${running_processes}${alignr [=iborder-1]}${color}${running_threads} ${color1}threads
-${voffset 8}\
-# :::::: top processes
-${offset [=iborder]}${color1}top processes ${hr}
-${voffset 3}\
+${voffset 6}\
 # ::: top cpu
 ${color1}${offset [=iborder]}process${alignr [=iborder-1]}cpu     mem
 <#assign processes = 5>
 <#list 1..processes as x>
 ${voffset 3}${color}${offset [=iborder]}${top name [=x]}${alignr [=iborder-1]}${top cpu [=x]}% ${top mem [=x]}%
 </#list>
-# ::: top memory
 ${voffset 8}\
-${offset [=iborder]}${color1}process${alignr [=iborder-1]}memory    perc
-<#list 1..processes as x>
-${voffset 3}${color}${offset [=iborder]}${top_mem name [=x]}${alignr [=iborder-1]}${top_mem mem_res [=x]} ${top_mem mem [=x]}%
-</#list>
-# ::: top disk i/o
-${voffset 8}\
-<#-- there seems to be a bug in the goto variable, adding 1px to get the proper length of 6px per char -->
-${color1}${offset [=iborder]}process${goto [=1+6+16*6+6+6*3]}read${alignr [=iborder-1]}write
-<#list 1..processes as x><#-- in order to left align the r/w values, we need to lines per process :S -->
-${voffset 3}${color}${offset [=iborder]}${top_io name [=x]}${alignr [=iborder-1+8*6]}${top_io io_read [=x]}
-${voffset -13}${alignr [=iborder-1]}${top_io io_write [=x]}
-</#list>
 # :::::: memory
-${voffset 8}\
 ${offset [=iborder]}${color1}memory ${hr}
 ${voffset 6}${offset [=iborder]}${color1}used${goto [=1+iborder+6*6+6]}${color}${mem}${alignr [=iborder-1]}${color}${memmax}${color1} total   
 ${voffset 3}${offset [=iborder]}${color1}free${goto [=1+iborder+6*6+6]}${color}${memfree}${alignr [=iborder-1]}${color}${swap}${color1} swap    
@@ -107,6 +91,22 @@ ${voffset 3}${offset [=iborder]}${color1}free${goto [=1+iborder+6*6+6]}${color}$
          swapWrite = inputDir + "system.swap.write">
 ${voffset 3}${offset [=iborder]}${color1}cache${goto [=1+iborder+6*6+6]}${color}${cached}${alignr [=iborder-1]}${color}${cat [=swapRead]}${color1} swap in 
 ${voffset 3}${offset [=iborder]}${color1}buffer${goto [=1+iborder+6*6+6]}${color}${buffers}${alignr [=iborder-1]}${cat [=swapWrite]}${color1} swap out
+${voffset 8}\
+# ::: top memory
+${offset [=iborder]}${color1}process${alignr [=iborder-1]}memory    perc
+<#list 1..processes as x>
+${voffset 3}${color}${offset [=iborder]}${top_mem name [=x]}${alignr [=iborder-1]}${top_mem mem_res [=x]} ${top_mem mem [=x]}%
+</#list>
+${voffset 8}\
+# :::::: top i/o processes
+${offset [=iborder]}${color1}disk ${hr}
+${voffset 6}\
+<#-- there seems to be a bug in the goto variable, adding 1px to get the proper length of 6px per char -->
+${color1}${offset [=iborder]}process${goto [=1+6+16*6+6+6*3]}read${alignr [=iborder-1]}write
+<#list 1..processes as x><#-- in order to left align the r/w values, we need to lines per process :S -->
+${voffset 3}${color}${offset [=iborder]}${top_io name [=x]}${alignr [=iborder-1+8*6]}${top_io io_read [=x]}
+${voffset -13}${alignr [=iborder-1]}${top_io io_write [=x]}
+</#list>
 # :::::: now playing
 ${voffset [=8+3]}\
 ${offset [=iborder]}${color1}${if_existing [=inputDir + "musicplayer.playbackStatus"] Playing}${color2}${endif}now playing ${hr}
